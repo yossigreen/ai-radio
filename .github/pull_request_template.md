@@ -20,6 +20,10 @@
 ## Security & reliability
 <!-- Auth, untrusted input, prompt injection, failure modes, idempotency. -->
 
+## Invariant review
+<!-- The invariant-reviewer result from pr-prep: what it found, what was fixed, what was answered
+     with a reason, and the rules it checked. Advice only: it doesn't approve or block. -->
+
 ## Risks & rollback
 
 ## Limitations / not done
@@ -36,6 +40,6 @@
 - [ ] Every failure scenario in the brief is tested or explicitly not handled
 - [ ] `security-review` run (if auth / user input / listener-text prompts touched)
 - [ ] Observability appropriate to risk
-- [ ] `simplify` run; review guide written
+- [ ] `simplify` and `invariant-reviewer` run; review guide written
 - [ ] Docs updated
 - [ ] Learning checkpoint passed (or gap recorded)

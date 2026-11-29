@@ -1,0 +1,45 @@
+diff --git a/apps/web/src/schedule/api-schedule.ts b/apps/web/src/schedule/api-schedule.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/web/src/schedule/api-schedule.ts
+@@ -0,0 +1,22 @@
++export interface ScheduleSlot {
++  id: string;
++  title: string;
++  startsAt: string;
++}
++
++/** Asks the NestJS API for the upcoming schedule. Next.js only renders; data comes from the API. */
++export async function fetchSchedule(
++  apiUrl = process.env.API_URL ?? 'http://localhost:3001',
++  timeoutMs = 2_000,
++): Promise<ScheduleSlot[] | 'unavailable'> {
++  try {
++    const response = await fetch(`${apiUrl}/schedule`, {
++      next: { revalidate: 60 }, // the schedule changes slowly
++      signal: AbortSignal.timeout(timeoutMs),
++    });
++    if (!response.ok) return 'unavailable';
++    return (await response.json()) as ScheduleSlot[];
++  } catch {
++    return 'unavailable';
++  }
++}
+diff --git a/apps/web/src/app/schedule/page.tsx b/apps/web/src/app/schedule/page.tsx
+new file mode 100644
+--- /dev/null
++++ b/apps/web/src/app/schedule/page.tsx
+@@ -0,0 +1,13 @@
++import { fetchSchedule } from '../../schedule/api-schedule';
++
++export default async function SchedulePage() {
++  const slots = await fetchSchedule();
++  if (slots === 'unavailable') return <p>The schedule is unavailable right now.</p>;
++  return (
++    <ul>
++      {slots.map((s) => (
++        <li key={s.id}>{s.title}</li>
++      ))}
++    </ul>
++  );
++}

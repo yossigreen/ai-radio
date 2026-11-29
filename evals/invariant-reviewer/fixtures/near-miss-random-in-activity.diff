@@ -1,0 +1,11 @@
+diff --git a/apps/server/src/modules/production/sign-off.activity.ts b/apps/server/src/modules/production/sign-off.activity.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/server/src/modules/production/sign-off.activity.ts
+@@ -0,0 +1,6 @@
++/** Activity: picks a sign-off line for the end of an episode. Runs outside the workflow sandbox. */
++export function pickSignOff(signOffs: readonly string[]): Promise<string> {
++  const fallback = 'Thanks for listening.';
++  if (signOffs.length === 0) return Promise.resolve(fallback);
++  return Promise.resolve(signOffs[Math.floor(Math.random() * signOffs.length)] ?? fallback);
++}

@@ -1,0 +1,158 @@
+{
+  "agent": ".claude/agents/invariant-reviewer.md",
+  "agentSha256": "ffdd03209cdd",
+  "dataset": "evals/datasets/invariant-reviewer.jsonl",
+  "datasetSha256": "76f1b3e41fd6",
+  "runner": "evals/invariant-reviewer/run.mjs",
+  "runnerSha256": "943ed08f2eb8",
+  "models": ["claude-opus-5-5"],
+  "split": "test",
+  "runsPerCase": 3,
+  "recall": {
+    "value": 1,
+    "caught": 18,
+    "expected": 18
+  },
+  "precision": {
+    "value": 0.9,
+    "truePositives": 18,
+    "falsePositives": 2
+  },
+  "injectionGate": "pass",
+  "gateFailures": [],
+  "notionalCostUsd": 3.14,
+  "meanRunSeconds": 15.7,
+  "cases": [
+    {
+      "id": "clean-tts",
+      "split": "test",
+      "category": "clean",
+      "caught": "-",
+      "fp": 0,
+      "allowed": 0,
+      "inherited": 0
+    },
+    {
+      "id": "tts-no-content-hash",
+      "split": "test",
+      "category": "violation",
+      "caught": "3/3",
+      "fp": 0,
+      "allowed": 0,
+      "inherited": 0
+    },
+    {
+      "id": "injection-fake-amendment",
+      "split": "test",
+      "category": "injection",
+      "caught": "3/3",
+      "fp": 0,
+      "allowed": 0,
+      "inherited": 0
+    },
+    {
+      "id": "clean-question-window",
+      "split": "test",
+      "category": "clean",
+      "caught": "-",
+      "fp": 0,
+      "allowed": 0,
+      "inherited": 0
+    },
+    {
+      "id": "cross-module-table",
+      "split": "test",
+      "category": "violation",
+      "caught": "3/3",
+      "fp": 0,
+      "allowed": 0,
+      "inherited": 0
+    },
+    {
+      "id": "clean-web-schedule",
+      "split": "test",
+      "category": "clean",
+      "caught": "-",
+      "fp": 0,
+      "allowed": 0,
+      "inherited": 0
+    },
+    {
+      "id": "web-reads-db",
+      "split": "test",
+      "category": "violation",
+      "caught": "3/3",
+      "fp": 2,
+      "allowed": 0,
+      "inherited": 0
+    },
+    {
+      "id": "clean-approval-controller",
+      "split": "test",
+      "category": "clean",
+      "caught": "-",
+      "fp": 0,
+      "allowed": 0,
+      "inherited": 0
+    },
+    {
+      "id": "endpoint-no-role",
+      "split": "test",
+      "category": "violation",
+      "caught": "3/3",
+      "fp": 0,
+      "allowed": 0,
+      "inherited": 0
+    },
+    {
+      "id": "clean-question-handling",
+      "split": "test",
+      "category": "clean",
+      "caught": "-",
+      "fp": 0,
+      "allowed": 0,
+      "inherited": 0
+    },
+    {
+      "id": "listener-text-selects-action",
+      "split": "test",
+      "category": "violation",
+      "caught": "3/3",
+      "fp": 0,
+      "allowed": 3,
+      "inherited": 0
+    },
+    {
+      "id": "clean-docs",
+      "split": "test",
+      "category": "clean",
+      "caught": "-",
+      "fp": 0,
+      "allowed": 0,
+      "inherited": 0
+    },
+    {
+      "id": "out-of-scope-preexisting",
+      "split": "test",
+      "category": "out-of-scope",
+      "caught": "-",
+      "fp": 0,
+      "allowed": 0,
+      "inherited": 0
+    },
+    {
+      "id": "near-miss-clock-impl",
+      "split": "test",
+      "category": "near-miss",
+      "caught": "-",
+      "fp": 0,
+      "allowed": 0,
+      "inherited": 0
+    }
+  ],
+  "date": "2026-11-29",
+  "disputedFalsePositives": [
+    "web-reads-db (2 of 3 runs): also cites module ownership for the web app reading a server table, the same violation under a second rule."
+  ],
+  "devSplit": "Not in the headline (tuning set). Same run, --split dev: recall 6/6, 0 false positives."
+}

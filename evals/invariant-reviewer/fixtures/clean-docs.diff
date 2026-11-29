@@ -1,0 +1,16 @@
+diff --git a/docs/runbooks/local-infra.md b/docs/runbooks/local-infra.md
+new file mode 100644
+--- /dev/null
++++ b/docs/runbooks/local-infra.md
+@@ -0,0 +1,11 @@
++# Runbook: local infrastructure
++
++Start everything with `pnpm dev:infra`. It waits until Postgres, RustFS, Temporal and
++otel-lgtm are healthy.
++
++- Temporal UI: http://localhost:8233
++- Grafana: http://localhost:3300
++- RustFS console: http://localhost:9001/rustfs/console/
++
++`pnpm dev:infra:down` stops the containers and keeps their data.
++`pnpm dev:infra:reset` also deletes the data: use it only when you want a clean slate.

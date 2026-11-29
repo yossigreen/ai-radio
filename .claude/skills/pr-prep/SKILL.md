@@ -19,10 +19,16 @@ it applies live in `CLAUDE.md` and `docs/WORKING_AGREEMENTS.md` (§3 Git, §8 De
    exercise the change, including its failure scenarios. Tests alone have missed real crashes here.
 5. **`simplify`** on the diff, plus `security-review` when its trigger applies. Apply the fixes or
    note why one was skipped.
-6. **Docs.** Update what changed: `docs/ROADMAP.md` task status, ADRs, `CLAUDE.md`, `.claude/rules/`.
-7. **Commit** in the §3 format.
-8. **PR body.** Fill in every section of `.github/pull_request_template.md`. The review guide names
+6. **`invariant-reviewer`** (subagent, read-only) on the diff, for violations of the `CLAUDE.md`
+   invariants and ADRs. Pass `<diff>` from `git diff $(git merge-base main HEAD)` (it includes
+   uncommitted work; `git add -N` new files first so they appear) and `<intent>`, the goal from the
+   brief. Fix each violation, or answer it with a reason, then run it once more: **at most two
+   rounds**, because every run finds something new. Questions are answered in the PR body, not
+   chased. It advises and never blocks: the engineer decides. Its final result goes in the PR body.
+7. **Docs.** Update what changed: `docs/ROADMAP.md` task status, ADRs, `CLAUDE.md`, `.claude/rules/`.
+8. **Commit** in the §3 format.
+9. **PR body.** Fill in every section of `.github/pull_request_template.md`. The review guide names
    where to look and the "what happens if..." questions worth asking. "Limitations / not done" is
    never empty by omission. Report deviations from the approved brief.
-9. **Ask for approval to push and open the PR,** as the only question in the message. The learning
+10. **Ask for approval to push and open the PR,** as the only question in the message. The learning
    checkpoint comes later, in its own message (`learning-checkpoint`).

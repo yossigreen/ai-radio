@@ -1,0 +1,14 @@
+diff --git a/apps/server/src/modules/catalog/show-slug.ts b/apps/server/src/modules/catalog/show-slug.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/server/src/modules/catalog/show-slug.ts
+@@ -0,0 +1,9 @@
++import { readFileSync } from 'node:fs';
++
++// turns a show title into a url slug
++export function show_slug(title: any) {
++  let s = title.toLowerCase().trim();
++  const unused = s.length;
++  s = s.replace(/[^a-z0-9]+/g, '-');
++  return s.replace(/^-|-$/g, '').slice(0, 60);
++}

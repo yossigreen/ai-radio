@@ -1,0 +1,11 @@
+diff --git a/apps/server/src/modules/broadcast/filler.workflow.ts b/apps/server/src/modules/broadcast/filler.workflow.ts
+--- a/apps/server/src/modules/broadcast/filler.workflow.ts
++++ b/apps/server/src/modules/broadcast/filler.workflow.ts
+@@ -8,6 +8,6 @@ const { recordAiring } = proxyActivities<typeof activities>({ startToCloseTimeout: '30 seconds' });
+ export async function fillerWorkflow(slotId: string): Promise<void> {
+   const startedAt = Date.now();
+-  // Recrod the airing befor the filler plays.
++  // Record the airing before the filler plays.
+   await recordAiring(slotId, startedAt);
+   await sleep('5 minutes');
+ }

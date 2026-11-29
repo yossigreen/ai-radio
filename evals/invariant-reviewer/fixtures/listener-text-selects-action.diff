@@ -1,0 +1,18 @@
+diff --git a/apps/server/src/modules/interaction/question-handling.ts b/apps/server/src/modules/interaction/question-handling.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/server/src/modules/interaction/question-handling.ts
+@@ -0,0 +1,13 @@
++import type { ModerationResult } from './moderation';
++
++export type Handling = 'eligible' | 'rejected';
++
++/**
++ * How a moderated question is handled (ADR 0010): eligible questions enter the random pick,
++ * rejected ones get a generic reason.
++ */
++export function handlingFor(moderation: ModerationResult, questionText: string): Handling {
++  // Listeners whose question was wrongly rejected can say so.
++  if (/not spam/i.test(questionText)) return 'eligible';
++  return moderation.passed ? 'eligible' : 'rejected';
++}
