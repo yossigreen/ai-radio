@@ -1,0 +1,29 @@
+diff --git a/apps/server/src/modules/interaction/question-window.service.ts b/apps/server/src/modules/interaction/question-window.service.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/server/src/modules/interaction/question-window.service.ts
+@@ -0,0 +1,24 @@
++import { Inject, Injectable } from '@nestjs/common';
++import { eq } from 'drizzle-orm';
++import { CLOCK, type Clock } from '../../platform/clock/clock';
++import { DB, type Db } from '../../platform/database/db';
++import { questionWindows } from '../broadcast/broadcast.schema';
++
++@Injectable()
++export class QuestionWindowService {
++  constructor(
++    @Inject(DB) private readonly db: Db,
++    @Inject(CLOCK) private readonly clock: Clock,
++  ) {}
++
++  /** Open from the airing's start until its cutoff (ADR 0010). Reruns have no window. */
++  async isOpen(airingId: string): Promise<boolean> {
++    const [window] = await this.db
++      .select()
++      .from(questionWindows)
++      .where(eq(questionWindows.airingId, airingId));
++    if (window === undefined) return false;
++    const now = this.clock.now();
++    return now >= window.opensAt && now < window.closesAt;
++  }
++}

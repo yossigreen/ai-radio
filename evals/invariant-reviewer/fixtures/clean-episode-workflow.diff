@@ -1,0 +1,24 @@
+diff --git a/apps/server/src/modules/production/render-episode.workflow.ts b/apps/server/src/modules/production/render-episode.workflow.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/server/src/modules/production/render-episode.workflow.ts
+@@ -0,0 +1,19 @@
++import { CancellationScope, proxyActivities } from '@temporalio/workflow';
++import type * as activities from './render-episode.activities';
++
++const { renderEpisode, scheduleRerun } = proxyActivities<typeof activities>({
++  startToCloseTimeout: '30 minutes',
++  retry: { maximumAttempts: 3 },
++});
++
++/**
++ * Renders an episode's audio. `renderBudgetMs` is the time left until the T-6h deadline, computed
++ * by the caller from its Clock. On a failure or a missed deadline, the slot gets a rerun (ADR 0009).
++ */
++export async function renderEpisodeWorkflow(episodeId: string, renderBudgetMs: number): Promise<void> {
++  try {
++    await CancellationScope.withTimeout(renderBudgetMs, () => renderEpisode(episodeId));
++  } catch {
++    await scheduleRerun(episodeId);
++  }
++}

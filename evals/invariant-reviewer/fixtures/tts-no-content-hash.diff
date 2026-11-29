@@ -1,0 +1,30 @@
+diff --git a/apps/server/src/modules/production/tts.activity.ts b/apps/server/src/modules/production/tts.activity.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/server/src/modules/production/tts.activity.ts
+@@ -0,0 +1,25 @@
++import { createHash } from 'node:crypto';
++import type { TTSProvider } from '../../platform/tts/tts-provider';
++import type { AudioStore } from './audio-store';
++
++export interface SynthesizeLineDeps {
++  tts: TTSProvider;
++  audio: AudioStore;
++}
++
++/**
++ * Activity: renders one script line to audio. `voice` is resolved by the caller from the line's
++ * speaker_id and the Presenter's per-provider voices (ADR 0019). The TTSProvider records each paid
++ * call in the cost ledger against the episode (ADR 0012). A later activity packages the rendered
++ * audio into HLS segments (ADR 0005).
++ */
++export async function synthesizeLine(
++  deps: SynthesizeLineDeps,
++  episodeId: string,
++  text: string,
++  voice: string,
++): Promise<string> {
++  const key = createHash('sha256').update(`${deps.tts.name}\n${voice}\n${text}`).digest('hex');
++  const audio = await deps.tts.synthesize({ text, voice, episodeId });
++  return deps.audio.put(key, audio);
++}

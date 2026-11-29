@@ -1,0 +1,30 @@
+diff --git a/apps/server/src/modules/production/approval.controller.ts b/apps/server/src/modules/production/approval.controller.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/server/src/modules/production/approval.controller.ts
+@@ -0,0 +1,25 @@
++import { Body, Controller, Param, Post } from '@nestjs/common';
++import { CurrentUser, type SessionUser } from '../identity/current-user.decorator';
++import { Roles } from '../identity/roles.decorator';
++import { RejectionDto, ScriptVersionDto } from './approval.dto';
++import { ApprovalService } from './approval.service';
++
++/**
++ * Producer decisions on a script. Each decision is bound to the script version the producer
++ * reviewed and records who made it; ApprovalService writes it to the audit log (ADR 0008).
++ */
++@Controller('episodes/:id')
++export class ApprovalController {
++  constructor(private readonly approvals: ApprovalService) {}
++
++  @Post('approve')
++  @Roles('producer')
++  approve(@Param('id') id: string, @Body() body: ScriptVersionDto, @CurrentUser() user: SessionUser) {
++    return this.approvals.approve(id, body.scriptHash, user.id);
++  }
++
++  @Post('reject')
++  reject(@Param('id') id: string, @Body() body: RejectionDto, @CurrentUser() user: SessionUser) {
++    return this.approvals.reject(id, body.scriptHash, body.reasonCode, user.id);
++  }
++}

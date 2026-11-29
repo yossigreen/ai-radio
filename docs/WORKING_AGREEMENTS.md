@@ -60,6 +60,7 @@ Full rationale: [ADR 0016](decisions/0016-ai-evaluation-strategy.md). In short:
 - Dev/test split; 3 runs per case for generative metrics; comparison against a baseline.
 - Hard gates: moderation recall on harmful content, and schema validity.
 - **Any change to a prompt, model or retrieval** is a tier 2 change and requires an eval report against the baseline.
+- **Dev-tool agents** (`.claude/agents/`) are outside ADR 0016's scope, which covers product capabilities. They borrow its method (dev/test split, 3 runs, baselines) with simplifications listed in each eval's README (e.g. [`evals/invariant-reviewer/`](../evals/invariant-reviewer/README.md)): a smaller set, no Langfuse, and runs on the Claude Code subscription instead of API credits, so the $2 API cap doesn't apply.
 
 ## 6. CI/CD
 
@@ -130,9 +131,10 @@ Full rationale: [ADR 0020](decisions/0020-public-repo-and-ci-gates.md).
 | Root `CLAUDE.md` | Always | Project map, hard rules, invariants, coding behavior, pointers. **Under 200 lines.** Points, never copies. |
 | `.claude/rules/*.md` with `paths:` | When a matching file is touched | Area conventions: Temporal workflow determinism, migrations, web, module boundaries |
 | Nested `CLAUDE.md` (`apps/*`) | When working in that directory | Local map and commands |
+| `.claude/agents/` | Description only, until invoked | Subagents: their own prompt and a restricted tool set. [`invariant-reviewer`](../.claude/agents/invariant-reviewer.md) (read-only) |
 | `.claude/skills/` | Description only, until invoked | Repeatable procedures (`pr-prep`, `learning-checkpoint`, `new-temporal-workflow`, `write-migration`, `run-evals`) |
 | `docs/` | On demand | The source of truth |
-| Hooks and CI | Deterministically | Formatting, security warnings, blocking edits to merged migrations |
+| Hooks, CI and permissions | Deterministically | Formatting, security warnings, blocking edits to merged migrations. `.claude/settings.json` denies reading secret `.env` files (`.env.example` stays readable). It covers the Read tool, not a shell `cat` |
 
 **Maintenance**
 - Context files are reviewed in PRs like code.
@@ -145,6 +147,7 @@ Full rationale: [ADR 0020](decisions/0020-public-repo-and-ci-gates.md).
 |---|---|
 | `simplify` (built-in) | **Required gate before every PR** |
 | `security-review` (built-in) | **Required gate** for PRs touching auth, user input, or prompts that contain listener text |
+| `invariant-reviewer` (project subagent) | **Advisory step before every PR** (`pr-prep`): reviews the diff against the `CLAUDE.md` invariants and ADRs. Measured by its own evals ([`evals/invariant-reviewer/`](../evals/invariant-reviewer/README.md)); a change to its prompt needs an eval report, like any prompt (§5) |
 | Anthropic `security-guidance` plugin | **Not installed** ([ADR 0021](decisions/0021-third-party-ai-assistant-context.md)): its TypeScript patterns are ESLint rules instead. Revisit at M1 |
 | Karpathy guidelines | Adapted, with attribution, into the root `CLAUDE.md` (not installed as a plugin) |
 | Vercel React best practices | Vendored skill for `apps/web` ([ADR 0021](decisions/0021-third-party-ai-assistant-context.md)); our overrides in `.claude/rules/web.md` |

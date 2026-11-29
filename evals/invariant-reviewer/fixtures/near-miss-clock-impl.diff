@@ -1,0 +1,15 @@
+diff --git a/apps/server/src/platform/clock/clock.ts b/apps/server/src/platform/clock/clock.ts
+new file mode 100644
+--- /dev/null
++++ b/apps/server/src/platform/clock/clock.ts
+@@ -0,0 +1,10 @@
++/** Time source for domain code. Inject it; tests pass a fixed clock (ARCHITECTURE "Time"). */
++export interface Clock {
++  now(): Date;
++}
++
++export class SystemClock implements Clock {
++  now(): Date {
++    return new Date(Date.now());
++  }
++}
