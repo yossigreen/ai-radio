@@ -12,7 +12,7 @@ Format: `NNNN-short-title.md`, with sections Status · Context · Decision · Al
 | [0002](0002-typescript-nestjs-python-edges.md) | TypeScript + NestJS core, Python at the edges | Accepted |
 | [0003](0003-temporal-orchestration.md) | Temporal for orchestration, with two design rules | Accepted |
 | [0004](0004-postgres-pgvector-drizzle-no-redis.md) | Postgres + pgvector, Drizzle, no Redis in v1 | Accepted |
-| [0005](0005-hls-pre-encoded-segments.md) | HLS with pre-encoded segments; playlist as a pure function | Accepted (pending M0 spike) |
+| [0005](0005-hls-pre-encoded-segments.md) | HLS with pre-encoded segments; playlist as a pure function | Accepted; validated by the M0 spike, with constraints |
 | [0006](0006-continuous-stream-with-filler.md) | Continuous stream with filler across the broadcast window | Accepted |
 | [0007](0007-approved-spine-and-live-layer.md) | Approved spine + live performance layer | Accepted |
 | [0008](0008-risk-based-approval.md) | Risk-based approval per show, with a trust ramp | Accepted |
