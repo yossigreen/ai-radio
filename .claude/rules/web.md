@@ -9,8 +9,8 @@ Next.js renders only (root `CLAUDE.md`, ADR 0013).
 
 ## Read the bundled Next.js docs first
 
-Next.js 16 is newer than most training data, and its APIs, caching and file conventions differ
-from older versions. Before writing or changing Next.js code, read the relevant guide in
+Next.js 16's APIs, caching and file conventions differ from older versions. Before writing or
+changing Next.js code, read the relevant guide in
 `apps/web/node_modules/next/dist/docs/` (start at `index.md`) and heed deprecation notices.
 These docs match the installed version exactly.
 
@@ -22,7 +22,7 @@ These docs match the installed version exactly.
   failures to UI states, and the NestJS API stays the only data source.
 - **Every network call has a timeout:** `signal: AbortSignal.timeout(ms)`. Why: `fetch` has no
   default timeout, so an API that accepts the connection and never answers hangs the render
-  forever (found in PR #4).
+  forever.
 - **Every call states its cache policy:** `cache: 'no-store'` or `next: { revalidate: seconds }`,
   chosen per data type. Live state (now playing, question status, health) is never cached;
   slow-changing data (schedule, shows) may revalidate. The call owns the policy, not the page:

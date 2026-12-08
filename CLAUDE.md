@@ -9,7 +9,8 @@ only one who merges. You implement, explain and mentor. The engineer must unders
 significant decision. Work *with* them, not instead of them.
 
 ## Status
-Design approved 2026-11-23. Current milestone: **M0 Foundations**. See `docs/ROADMAP.md`.
+Design approved 2026-11-23. **M0 Foundations done** 2026-12-08 (`v0.0`). Next: **M1 First Broadcast**,
+pending the engineer's approval. See `docs/ROADMAP.md`.
 A walking skeleton exists (API health check, a trivial worker workflow, the playout leader lock, a web page); no product features yet.
 
 ## Where things are
@@ -24,9 +25,8 @@ A walking skeleton exists (API health check, a trivial worker workflow, the play
 - `.claude/agents/` — project subagents. `invariant-reviewer` reviews a diff against the invariants and ADRs (run by `pr-prep`)
 - `.claude/VENDORED.md` — pinned third-party skills. **Never edit a vendored copy;** overrides go in our own rules.
 
-Planned layout: `apps/server` (NestJS, entry points `main.api.ts` / `main.worker.ts` /
-`main.playout.ts`), `apps/web` (Next.js), `apps/tts-local` (Python, later), `packages/contracts`,
-`evals/`, `infra/`.
+Layout: `apps/server` (NestJS, entry points `main.api.ts` / `main.worker.ts` / `main.playout.ts`),
+`apps/web` (Next.js), `evals/` (agent evals). Planned: `apps/tts-local` (Python), `packages/contracts`, `infra/`.
 
 ## Change tiers (full table in WORKING_AGREEMENTS §1)
 - **0 / 1:** trivial, or routine inside an approved scope. Just do it; it shows up in the PR.

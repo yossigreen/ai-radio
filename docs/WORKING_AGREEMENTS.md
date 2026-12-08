@@ -129,17 +129,17 @@ Full rationale: [ADR 0020](decisions/0020-public-repo-and-ci-gates.md).
 |---|---|---|
 | `~/.claude/CLAUDE.md` | Always | The engineer's personal preferences (not part of the repo) |
 | Root `CLAUDE.md` | Always | Project map, hard rules, invariants, coding behavior, pointers. **Under 200 lines.** Points, never copies. |
-| `.claude/rules/*.md` with `paths:` | When a matching file is touched | Area conventions: Temporal workflow determinism, migrations, web, module boundaries |
-| Nested `CLAUDE.md` (`apps/*`) | When working in that directory | Local map and commands |
+| `.claude/rules/*.md` with `paths:` | When a matching file is touched | Area conventions. Today: `web.md`. Planned with their subjects (M1): Temporal workflow determinism, migrations, module boundaries |
+| Nested `CLAUDE.md` (`apps/*`) | When working in that directory | None yet; added when an app needs its own map and commands |
 | `.claude/agents/` | Description only, until invoked | Subagents: their own prompt and a restricted tool set. [`invariant-reviewer`](../.claude/agents/invariant-reviewer.md) (read-only) |
-| `.claude/skills/` | Description only, until invoked | Repeatable procedures (`pr-prep`, `learning-checkpoint`, `new-temporal-workflow`, `write-migration`, `run-evals`) |
+| `.claude/skills/` | Description only, until invoked | Repeatable procedures: `pr-prep`, `learning-checkpoint`. Planned: `new-temporal-workflow`, `write-migration`, `run-evals` |
 | `docs/` | On demand | The source of truth |
 | Hooks, CI and permissions | Deterministically | Formatting, security warnings, blocking edits to merged migrations. `.claude/settings.json` denies reading secret `.env` files (`.env.example` stays readable). It covers the Read tool, not a shell `cat` |
 
 **Maintenance**
 - Context files are reviewed in PRs like code.
 - A new rule needs the same mistake or correction to have happened twice.
-- Every milestone includes an audit (`/doctor prompt-audit`): delete stale rules.
+- Every milestone includes an audit (`/claude-api prompt-audit`): delete stale rules.
 
 ## 10. Skills
 
